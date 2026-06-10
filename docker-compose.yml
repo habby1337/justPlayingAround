@@ -31,7 +31,7 @@ services:
     image: node:20-alpine
     container_name: Fullstack-test-frontend
     ports:
-      - "80:3000"
+      - "81:3000"
     volumes:
       - ./FrontEnd:/data
     working_dir: /data
