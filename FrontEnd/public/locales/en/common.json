@@ -24,6 +24,8 @@
     "type": "Type",
     "lang": "Lang",
     "sureToDelete": "Are you sure you want to delete this?",
+    "sureToDeleteMany": "Are you sure you want to delete {{count}} item(s)?",
+    "deleteMany": "Delete ({{count}})",
     "emptyField": "Empty",
     "upload": "Upload",
     "total": "Total",

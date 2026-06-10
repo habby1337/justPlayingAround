@@ -24,6 +24,8 @@
     "type": "Tipo",
     "lang": "Lingua",
     "sureToDelete": "Sicuro di volerlo cancellare?",
+    "sureToDeleteMany": "Sicuro di voler cancellare {{count}} elementi?",
+    "deleteMany": "Elimina ({{count}})",
     "emptyField": "Vuoto",
     "upload": "Carica",
     "total": "Totale",
