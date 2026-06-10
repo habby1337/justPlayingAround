@@ -1,6 +1,7 @@
 import { useCallback, useState, useEffect } from 'react';
 import { v4 as uuidv4 } from 'uuid';
 import Api from '../../helpers/core/Api';
+import { normalize } from '../../helpers/core/utils';
 
 export const SYNC_STATUS = {
   PENDING: 'pending',
@@ -26,30 +27,11 @@ const useTransactions = () => {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(false);
 
-  const apidata = [
-    {
-      id: '8a55260d-ecef-4521-8ed7-cc32fe58cf46',
-      date: '2026-01-01',
-      description: 'Salary',
-      amount: 100000,
-      type: 'income'
-    },
-    {
-      id: '8a55260d-ecef-4521-8ed7-cc32fe58cf47',
-      date: '2026-01-02',
-      description: 'Rent',
-      amount: 400000,
-      type: 'expense'
-    }
-  ];
-
   const fetchAll = useCallback(
     () =>
-      new Promise(resolve => {
-        setTimeout(() => {
-          setData(apidata);
-          resolve();
-        }, 1000);
+      Api.get('/transactions').then(res => {
+        const list = Array.isArray(res.data) ? res.data : [];
+        setData(list.map(normalize));
       }),
     []
   );
@@ -62,7 +44,7 @@ const useTransactions = () => {
 
     try {
       const res = await Api.post('/transactions', toPayload(row));
-      const serverItem = stripSyncMeta(res.data ?? { ...toPayload(row), id: uuidv4() });
+      const serverItem = normalize(stripSyncMeta(res.data));
       setData(prev => prev.map(item => (item.id === tempId ? { ...serverItem, _syncStatus: SYNC_STATUS.OK } : item)));
       return serverItem;
     } catch (err) {
@@ -86,7 +68,7 @@ const useTransactions = () => {
 
     try {
       const res = await Api.post('/transactions', payload);
-      const serverItem = stripSyncMeta(res.data ?? { ...payload, id: uuidv4() });
+      const serverItem = normalize(stripSyncMeta(res.data));
       setData(prev => prev.map(entry => (entry.id === id ? { ...serverItem, _syncStatus: SYNC_STATUS.OK } : entry)));
       return undefined;
     } catch (err) {

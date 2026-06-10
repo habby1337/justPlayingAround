@@ -19,4 +19,10 @@ const handleTableChange = setSorter => (pagination, filters, sorterParam) => {
   return setSorter('');
 };
 
-export { arrayEquals, classNames, intersection, handleTableChange };
+const normalize = item => {
+  const id = item?.id ?? item?._id;
+  if (id == null) return item;
+  return { ...item, id: String(id) };
+};
+
+export { arrayEquals, classNames, intersection, handleTableChange, normalize };
