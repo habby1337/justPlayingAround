@@ -9,5 +9,11 @@
   "companies": {
     "read": ["*"],
     "update": ["*"]
+  },
+  "transactions": {
+    "read": ["*"],
+    "create": ["*"],
+    "update": ["*"],
+    "delete": ["*"]
   }
 }
